@@ -592,13 +592,30 @@ footer a { font-size: .62rem; letter-spacing: .18em; color: var(--purple); text-
 #ch.on .fold{grid-template-rows:1fr}
 #ch article{min-height:0;overflow:hidden;color:#d3cddc;line-height:2;font-size:clamp(14px,1.4vw,17px);max-width:44em;margin:auto;opacity:0;transition:opacity .35s;letter-spacing:.03em}
 #ch.on article{opacity:1;transition-delay:.2s}
-#ch p{margin:1em 0}#ch h3{margin-top:1.6em;font:400 22px 'Unbounded',sans-serif;color:#c0a8e4}#ch article h3:not(:first-of-type){color:#a2dedb}#ch p:last-child{margin-bottom:3em}
+#ch p{margin:1em 0}#ch h3{margin-top:1.6em;font:400 22px 'Unbounded',sans-serif;color:#c0a8e4}#ch article h3:not(:first-of-type){color:#92cde5}#ch p:last-child{margin-bottom:3em}
 @media(prefers-reduced-motion:reduce){#ch *{transition:none!important;animation:none!important}}
 </style><style>
 nav .brand-wrap{position:relative;line-height:1.1}
 nav .site-version{display:block;position:absolute;left:0;top:100%;padding:4px 6px 4px 0;font:normal 900 16px/1.1 "Arial Black",Arial,sans-serif;letter-spacing:.055em;color:rgba(195,184,217,.14);pointer-events:auto;transition:color .32s ease}
 nav .site-version[hidden]{display:none}
 nav .site-version:hover{color:#41d8cf}
+</style><style>
+@media(prefers-reduced-motion:no-preference){
+#works-list .orca-mark{transition:transform .48s cubic-bezier(.2,.72,.3,1),scale .36s cubic-bezier(.23,.8,.35,1)}
+@media(hover:hover) and (pointer:fine){
+#works-list button:hover .orca-mark{scale:1.12;transition:transform .48s cubic-bezier(.2,.72,.3,1),scale .52s cubic-bezier(.22,1.85,.42,1)}
+}
+#ch .fold{overflow:hidden;transition:grid-template-rows .58s ease .16s}
+#ch.on .fold{transition:grid-template-rows .82s cubic-bezier(.22,.7,.25,1) .16s}
+#ch article{transition:opacity .28s ease .12s}
+#ch.on article{transition:opacity .46s ease .24s}
+#ch .fold:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:difference;background:linear-gradient(#b3a1dc,#91d8d7 90%,#d6fff9);animation:curtainOff .56s ease-out both}
+#ch.on .fold:after{animation:curtainOn .84s ease-out .18s both}
+@keyframes curtainOn{0%{opacity:0}13%{opacity:.66}48%{opacity:.22}100%{opacity:0}}
+@keyframes curtainOff{0%{opacity:0}20%{opacity:.46}100%{opacity:0}}
+#ch:not(.on):not(:hover)::before{transition:opacity 2.4s,background-color .42s .25s}
+#ch:not(.on):hover::before{transition:opacity .6s,background-color .45s .26s}
+}
 </style></head>
 <body>
 
@@ -739,7 +756,7 @@ body { isolation:isolate; }
 </style>
 
 <nav>
-  <div class="brand-wrap"><a class="nav-logo selectable" href="#home" onclick="return go('home')" style="text-decoration:none;color:inherit;"><span style="color:var(--purple)">O</span>rca Okinaka</a><span class="site-version">V2.77</span></div>
+  <div class="brand-wrap"><a class="nav-logo selectable" href="#home" onclick="return go('home')" style="text-decoration:none;color:inherit;"><span style="color:var(--purple)">O</span>rca Okinaka</a><span class="site-version">V2.78</span></div>
   <div class="nav-right">
     <ul class="nav-links">
       <li><a href="#home" onclick="return go('home')" id="nav-home">HOME</a></li>
