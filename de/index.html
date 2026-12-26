@@ -750,7 +750,7 @@ body { isolation:isolate; }
 </style>
 
 <nav>
-  <div class="brand-wrap"><a class="nav-logo selectable" href="#home" onclick="return go('home')" style="text-decoration:none;color:inherit;"><span style="color:var(--purple)">O</span>rca Okinaka</a><span class="site-version">V2.80</span></div>
+  <div class="brand-wrap"><a class="nav-logo selectable" href="#home" onclick="return go('home')" style="text-decoration:none;color:inherit;"><span style="color:var(--purple)">O</span>rca Okinaka</a><span class="site-version">V2.81</span></div>
   <div class="nav-right">
     <ul class="nav-links">
       <li><a href="#home" onclick="return go('home')" id="nav-home">Start</a></li>
@@ -981,7 +981,7 @@ body { isolation:isolate; }
     const diameter=box.width*1.12;
     Object.assign(ring.style,{position:'absolute',pointerEvents:'none',borderRadius:'50%',width:diameter+'px',height:diameter+'px',left:(origin.left+origin.width/2-box.left-diameter/2)+'px',top:(origin.top+origin.height/2-box.top-diameter/2)+'px',background:'radial-gradient(circle closest-side,transparent 56%,rgba(155,104,230,.08) 76%,rgba(168,109,255,.32) 88%,rgba(205,172,255,.65) 91%,rgba(143,74,223,.29) 93%,transparent 100%)'});
     row.append(ring);
-    const pulse=ring.animate([{transform:'scale(.035)',opacity:0},{transform:'scale(.19)',opacity:1,offset:.18},{transform:'scale(1)',opacity:0}],{duration:960,easing:'cubic-bezier(.18,.55,.34,1)',iterations:1});
+    const pulse=ring.animate([{transform:'scale(.035)',opacity:0},{transform:'scale(.19)',opacity:1,offset:.18},{transform:'scale(1)',opacity:0}],{duration:1920,easing:'cubic-bezier(.18,.55,.34,1)',iterations:1});
     pulse.onfinish=()=>ring.remove();
   });
   function renderWorks(releases) {
